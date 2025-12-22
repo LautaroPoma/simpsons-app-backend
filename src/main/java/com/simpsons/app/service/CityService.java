@@ -1,0 +1,70 @@
+package com.simpsons.app.service;
+
+import com.simpsons.app.dto.CityDTO;
+import com.simpsons.app.dto.CitySmallDTO;
+import com.simpsons.app.entity.City;
+import lombok.RequiredArgsConstructor;
+import com.simpsons.app.mapper.CityMapper;
+import org.springframework.stereotype.Service;
+import com.simpsons.app.repository.CityRepository;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class CityService {
+
+    private final CityRepository cityRepository;
+    private final CityMapper cityMapper;
+
+    public CityDTO create(CityDTO dto) {
+        City city = cityMapper.toEntity(dto);
+
+        return cityMapper.toDto(cityRepository.save(city));
+    }
+
+    public List<CitySmallDTO> findAllSmall() {
+        return cityRepository.findAll()
+                .stream()
+                .map(cityMapper::toSmallDto)
+                .toList();
+    }
+
+    public List<CityDTO> findAll() {
+        return cityRepository.findAll()
+                .stream()
+                .map(cityMapper::toDto)
+                .toList();
+    }
+
+    public CityDTO findById(Long id) {
+
+        City city = cityRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
+
+        return cityMapper.toDto(city);
+    }
+
+    public CityDTO update(Long id, CityDTO dto) {
+
+        City existing = cityRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
+
+        existing.setName(dto.getName());
+        existing.setImageUrl(dto.getImageUrl());
+        existing.setDescription(dto.getDescription());
+
+        return cityMapper.toDto(cityRepository.save(existing));
+    }
+
+    public void delete(Long id) {
+        City city = cityRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
+
+        if (!city.getCitizens().isEmpty()) {
+            throw new RuntimeException("No se puede eliminar una ciudad con ciudadanos.");
+        }
+
+        cityRepository.deleteById(id);
+    }
+}
