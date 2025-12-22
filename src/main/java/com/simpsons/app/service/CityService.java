@@ -18,10 +18,16 @@ public class CityService {
     private final CityMapper cityMapper;
 
     public CityDTO create(CityDTO dto) {
+
+        if (dto.getName() == null || dto.getName().isBlank()) {
+            throw new RuntimeException("El nombre de la ciudad es obligatorio");
+        }
+
         City city = cityMapper.toEntity(dto);
 
         return cityMapper.toDto(cityRepository.save(city));
     }
+
 
     public List<CitySmallDTO> findAllSmall() {
         return cityRepository.findAll()
@@ -50,12 +56,17 @@ public class CityService {
         City existing = cityRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
 
+        if (dto.getName() == null || dto.getName().isBlank()) {
+            throw new RuntimeException("El nombre de la ciudad es obligatorio");
+        }
+
         existing.setName(dto.getName());
         existing.setImageUrl(dto.getImageUrl());
         existing.setDescription(dto.getDescription());
 
         return cityMapper.toDto(cityRepository.save(existing));
     }
+
 
     public void delete(Long id) {
         City city = cityRepository.findById(id)

@@ -21,19 +21,41 @@ public class CharacterService {
     private final CharacterMapper characterMapper;
 
     public CharacterDTO create(CharacterDTO dto) {
-        Character entity = characterMapper.toEntity(dto);
 
-        if (dto.getCity() == null || dto.getCity().getId() == null) {
+        if (dto.getName() == null || dto.getName().isBlank()) {
+            throw new RuntimeException("El nombre es obligatorio");
+        }
+
+        if (dto.getOccupation() == null || dto.getOccupation().isBlank()) {
+            throw new RuntimeException("La ocupación es obligatoria");
+        }
+
+        if (dto.getAge() == null) {
+            throw new RuntimeException("La Edad es obligatoria");
+        }
+
+        if (dto.getGender() == null) {
+            throw new RuntimeException("El género es obligatorio");
+        }
+
+        if (dto.getStatus() == null) {
+            throw new RuntimeException("El estado es obligatorio");
+        }
+
+        if (dto.getCityId() == null) {
             throw new RuntimeException("El personaje debe tener una ciudad");
         }
 
-        City city = cityRepository.findById(dto.getCity().getId())
+        Character entity = characterMapper.toEntity(dto);
+
+        City city = cityRepository.findById(dto.getCityId())
                 .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
 
         entity.setCity(city);
 
         return characterMapper.toDto(characterRepository.save(entity));
     }
+
 
     public List<CharacterSmallDTO> findAllSmall() {
         return characterRepository.findAll()
@@ -43,6 +65,15 @@ public class CharacterService {
     }
 
     public List<CharacterSmallDTO> findByCity(Long cityId) {
+
+        if (cityId == null) {
+            throw new RuntimeException("El id de la ciudad es obligatorio");
+        }
+
+        if (!cityRepository.existsById(cityId)) {
+            throw new RuntimeException("Ciudad no encontrada");
+        }
+
         return characterRepository.findByCityId(cityId)
                 .stream()
                 .map(characterMapper::toSmallDto)
@@ -58,8 +89,33 @@ public class CharacterService {
     }
 
     public CharacterDTO update(Long id, CharacterDTO dto) {
+
         Character existing = characterRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Personaje no encontrado"));
+
+        if (dto.getName() == null || dto.getName().isBlank()) {
+            throw new RuntimeException("El nombre es obligatorio");
+        }
+
+        if (dto.getOccupation() == null || dto.getOccupation().isBlank()) {
+            throw new RuntimeException("La ocupación es obligatoria");
+        }
+
+        if (dto.getAge() == null) {
+            throw new RuntimeException("La Edad es obligatoria");
+        }
+
+        if (dto.getGender() == null) {
+            throw new RuntimeException("El género es obligatorio");
+        }
+
+        if (dto.getStatus() == null) {
+            throw new RuntimeException("El estado es obligatorio");
+        }
+
+        if (dto.getCityId() == null) {
+            throw new RuntimeException("El personaje debe tener una ciudad");
+        }
 
         existing.setName(dto.getName());
         existing.setOccupation(dto.getOccupation());
@@ -69,14 +125,15 @@ public class CharacterService {
         existing.setImgUrl(dto.getImgUrl());
         existing.setPhrase(dto.getPhrase());
 
-        if (dto.getCity() != null && dto.getCity().getId() != null) {
-            City city = cityRepository.findById(dto.getCity().getId())
+        if (dto.getCityId() != null) {
+            City city = cityRepository.findById(dto.getCityId())
                     .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
             existing.setCity(city);
         }
 
         return characterMapper.toDto(characterRepository.save(existing));
     }
+
 
     public void delete(Long id) {
 

@@ -6,8 +6,6 @@ import com.simpsons.app.entity.City;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import java.util.stream.Collectors;
-
 @Component
 @RequiredArgsConstructor
 public class CityMapper {

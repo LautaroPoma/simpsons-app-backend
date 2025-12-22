@@ -20,5 +20,5 @@ public class CharacterDTO {
     private String imgUrl;
     private String phrase;
     private CharacterStatus status;
-    private CitySmallDTO city;
+    private Long cityId;
 }

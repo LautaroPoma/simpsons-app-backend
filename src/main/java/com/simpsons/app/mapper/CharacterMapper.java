@@ -4,7 +4,6 @@ import com.simpsons.app.dto.CharacterDTO;
 import com.simpsons.app.dto.CharacterSmallDTO;
 import com.simpsons.app.dto.CitySmallDTO;
 import com.simpsons.app.entity.Character;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -24,15 +23,7 @@ public class CharacterMapper {
         dto.setStatus(entity.getStatus());
         dto.setImgUrl(entity.getImgUrl());
         dto.setPhrase(entity.getPhrase());
-
-        if (entity.getCity() != null) {
-            CitySmallDTO cityDto = new CitySmallDTO();
-            cityDto.setId(entity.getCity().getId());
-            cityDto.setName(entity.getCity().getName());
-            cityDto.setImageUrl(entity.getCity().getImageUrl());
-            dto.setCity(cityDto);
-        }
-
+        dto.setCityId(entity.getCity().getId());
         return dto;
     }
 
