@@ -7,6 +7,7 @@ import com.simpsons.app.entity.Location;
 import com.simpsons.app.mapper.LocationMapper;
 import com.simpsons.app.repository.CityRepository;
 import com.simpsons.app.repository.LocationRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -22,15 +23,15 @@ public class LocationService {
 
     public LocationDTO create(LocationDTO dto) {
         if (dto.getCityId() == null) {
-            throw new RuntimeException("La location debe tener una ciudad");
+            throw new IllegalArgumentException("La location debe tener una ciudad");
         }
 
         if (dto.getName() == null || dto.getName().isBlank()) {
-            throw new RuntimeException("El nombre de la location es obligatorio");
+            throw new IllegalArgumentException("El nombre de la location es obligatorio");
         }
 
         City city = cityRepository.findById(dto.getCityId())
-                .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
+                .orElseThrow(() -> new EntityNotFoundException("Ciudad no encontrada"));
 
         Location entity = locationMapper.toEntity(dto);
         entity.setCity(city);
@@ -48,7 +49,7 @@ public class LocationService {
     public LocationDTO findById(Long id) {
 
         Location entity = locationRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Location no encontrado"));
+                .orElseThrow(() -> new EntityNotFoundException("Location no encontrado"));
 
         return locationMapper.toDto(entity);
     }
@@ -56,7 +57,7 @@ public class LocationService {
     public List<LocationSmallDTO> findByCity(Long cityId) {
 
         if (!cityRepository.existsById(cityId)) {
-            throw new RuntimeException("Ciudad no encontrada");
+            throw new EntityNotFoundException("Ciudad no encontrada");
         }
 
         return locationRepository.findByCityId(cityId)
@@ -67,18 +68,18 @@ public class LocationService {
 
     public LocationDTO update(Long id, LocationDTO dto) {
         Location existing = locationRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Location no encontrada"));
+                .orElseThrow(() -> new EntityNotFoundException("Location no encontrada"));
 
         if (dto.getCityId() == null) {
-            throw new RuntimeException("La location debe tener una ciudad");
+            throw new IllegalArgumentException("La location debe tener una ciudad");
         }
 
         if (dto.getName() == null || dto.getName().isBlank()) {
-            throw new RuntimeException("El nombre de la location es obligatorio");
+            throw new IllegalArgumentException("El nombre de la location es obligatorio");
         }
 
         City city = cityRepository.findById(dto.getCityId())
-                .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
+                .orElseThrow(() -> new EntityNotFoundException("Ciudad no encontrada"));
 
         existing.setName(dto.getName());
         existing.setDescription(dto.getDescription());
@@ -91,7 +92,7 @@ public class LocationService {
     public void delete(Long id) {
 
         if (!locationRepository.existsById(id)) {
-            throw new RuntimeException("Location no encontrado");
+            throw new EntityNotFoundException("Location no encontrado");
         }
 
         locationRepository.deleteById(id);

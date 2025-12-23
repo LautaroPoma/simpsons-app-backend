@@ -3,6 +3,7 @@ package com.simpsons.app.service;
 import com.simpsons.app.dto.CityDTO;
 import com.simpsons.app.dto.CitySmallDTO;
 import com.simpsons.app.entity.City;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import com.simpsons.app.mapper.CityMapper;
 import org.springframework.stereotype.Service;
@@ -20,7 +21,7 @@ public class CityService {
     public CityDTO create(CityDTO dto) {
 
         if (dto.getName() == null || dto.getName().isBlank()) {
-            throw new RuntimeException("El nombre de la ciudad es obligatorio");
+            throw new IllegalArgumentException("El nombre de la ciudad es obligatorio");
         }
 
         City city = cityMapper.toEntity(dto);
@@ -46,7 +47,7 @@ public class CityService {
     public CityDTO findById(Long id) {
 
         City city = cityRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
+                .orElseThrow(() -> new EntityNotFoundException("Ciudad no encontrada"));
 
         return cityMapper.toDto(city);
     }
@@ -54,10 +55,10 @@ public class CityService {
     public CityDTO update(Long id, CityDTO dto) {
 
         City existing = cityRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
+                .orElseThrow(() -> new EntityNotFoundException("Ciudad no encontrada"));
 
         if (dto.getName() == null || dto.getName().isBlank()) {
-            throw new RuntimeException("El nombre de la ciudad es obligatorio");
+            throw new IllegalArgumentException("El nombre de la ciudad es obligatorio");
         }
 
         existing.setName(dto.getName());
@@ -70,7 +71,7 @@ public class CityService {
 
     public void delete(Long id) {
         City city = cityRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
+                .orElseThrow(() -> new EntityNotFoundException("Ciudad no encontrada"));
 
         if (!city.getCitizens().isEmpty()) {
             throw new RuntimeException("No se puede eliminar una ciudad con ciudadanos.");

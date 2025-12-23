@@ -4,6 +4,7 @@ import com.simpsons.app.dto.CharacterDTO;
 import com.simpsons.app.dto.CharacterSmallDTO;
 import com.simpsons.app.entity.Character;
 import com.simpsons.app.entity.City;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import com.simpsons.app.mapper.CharacterMapper;
 import org.springframework.stereotype.Service;
@@ -23,31 +24,31 @@ public class CharacterService {
     public CharacterDTO create(CharacterDTO dto) {
 
         if (dto.getName() == null || dto.getName().isBlank()) {
-            throw new RuntimeException("El nombre es obligatorio");
+            throw new IllegalArgumentException("El nombre es obligatorio");
         }
 
         if (dto.getOccupation() == null || dto.getOccupation().isBlank()) {
-            throw new RuntimeException("La ocupación es obligatoria");
+            throw new IllegalArgumentException("La ocupación es obligatoria");
         }
 
         if (dto.getAge() == null) {
-            throw new RuntimeException("La Edad es obligatoria");
+            throw new IllegalArgumentException("La Edad es obligatoria");
         }
 
         if (dto.getGender() == null) {
-            throw new RuntimeException("El género es obligatorio");
+            throw new IllegalArgumentException("El género es obligatorio");
         }
 
         if (dto.getStatus() == null) {
-            throw new RuntimeException("El estado es obligatorio");
+            throw new IllegalArgumentException("El estado es obligatorio");
         }
 
         if (dto.getCityId() == null) {
-            throw new RuntimeException("El personaje debe tener una ciudad");
+            throw new IllegalArgumentException("El personaje debe tener una ciudad");
         }
 
         City city = cityRepository.findById(dto.getCityId())
-                .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
+                .orElseThrow(() -> new EntityNotFoundException("Ciudad no encontrada"));
 
         Character entity = characterMapper.toEntity(dto);
         entity.setCity(city);
@@ -66,7 +67,7 @@ public class CharacterService {
     public List<CharacterSmallDTO> findByCity(Long cityId) {
 
         if (!cityRepository.existsById(cityId)) {
-            throw new RuntimeException("Ciudad no encontrada");
+            throw new EntityNotFoundException("Ciudad no encontrada");
         }
 
         return characterRepository.findByCityId(cityId)
@@ -78,7 +79,7 @@ public class CharacterService {
     public CharacterDTO findById(Long id) {
 
         Character entity = characterRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Personaje no encontrado"));
+                .orElseThrow(() -> new EntityNotFoundException("Personaje no encontrado"));
 
         return characterMapper.toDto(entity);
     }
@@ -86,34 +87,34 @@ public class CharacterService {
     public CharacterDTO update(Long id, CharacterDTO dto) {
 
         Character existing = characterRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Personaje no encontrado"));
+                .orElseThrow(() -> new EntityNotFoundException("Personaje no encontrado"));
 
         if (dto.getName() == null || dto.getName().isBlank()) {
-            throw new RuntimeException("El nombre es obligatorio");
+            throw new IllegalArgumentException("El nombre es obligatorio");
         }
 
         if (dto.getOccupation() == null || dto.getOccupation().isBlank()) {
-            throw new RuntimeException("La ocupación es obligatoria");
+            throw new IllegalArgumentException("La ocupación es obligatoria");
         }
 
         if (dto.getAge() == null) {
-            throw new RuntimeException("La Edad es obligatoria");
+            throw new IllegalArgumentException("La Edad es obligatoria");
         }
 
         if (dto.getGender() == null) {
-            throw new RuntimeException("El género es obligatorio");
+            throw new IllegalArgumentException("El género es obligatorio");
         }
 
         if (dto.getStatus() == null) {
-            throw new RuntimeException("El estado es obligatorio");
+            throw new IllegalArgumentException("El estado es obligatorio");
         }
 
         if (dto.getCityId() == null) {
-            throw new RuntimeException("El personaje debe tener una ciudad");
+            throw new IllegalArgumentException("El personaje debe tener una ciudad");
         }
 
         City city = cityRepository.findById(dto.getCityId())
-                .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
+                .orElseThrow(() -> new EntityNotFoundException("Ciudad no encontrada"));
 
         existing.setName(dto.getName());
         existing.setOccupation(dto.getOccupation());
@@ -131,7 +132,7 @@ public class CharacterService {
     public void delete(Long id) {
 
         if (!characterRepository.existsById(id)) {
-            throw new RuntimeException("Personaje no encontrado");
+            throw new EntityNotFoundException("Personaje no encontrado");
         }
 
         characterRepository.deleteById(id);
