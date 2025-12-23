@@ -10,7 +10,6 @@ import java.util.List;
 @Entity
 @Getter
 @Setter
-@Table(name = "cities")
 public class City {
 
     @Id
@@ -23,4 +22,8 @@ public class City {
 
     @OneToMany(mappedBy = "city", fetch = FetchType.LAZY)
     private List<Character> citizens = new ArrayList<>();
+
+    @OneToMany(mappedBy = "city", fetch = FetchType.LAZY)
+    private List<Location> locations = new ArrayList<>();
+
 }

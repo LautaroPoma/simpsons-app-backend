@@ -65,10 +65,6 @@ public class CharacterService {
 
     public List<CharacterSmallDTO> findByCity(Long cityId) {
 
-        if (cityId == null) {
-            throw new RuntimeException("El id de la ciudad es obligatorio");
-        }
-
         if (!cityRepository.existsById(cityId)) {
             throw new RuntimeException("Ciudad no encontrada");
         }
