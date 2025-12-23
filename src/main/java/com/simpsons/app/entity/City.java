@@ -4,11 +4,13 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Getter
 @Setter
+@Table(name = "cities")
 public class City {
 
     @Id
@@ -20,6 +22,5 @@ public class City {
     private String description;
 
     @OneToMany(mappedBy = "city", fetch = FetchType.LAZY)
-    private List<Character> citizens;
-
+    private List<Character> citizens = new ArrayList<>();
 }

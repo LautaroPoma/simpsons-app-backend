@@ -6,11 +6,10 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.LocalDate;
-
-@Setter
 @Getter
+@Setter
 @Entity
+@Table(name = "characters")
 public class Character {
 
     @Id
@@ -30,7 +29,8 @@ public class Character {
     private Integer age;
     private String imgUrl;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "city_id", nullable = false)
     private City city;
-
 }
+
