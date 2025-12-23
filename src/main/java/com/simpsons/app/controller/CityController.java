@@ -2,7 +2,7 @@ package com.simpsons.app.controller;
 
 import com.simpsons.app.dto.CityDTO;
 import com.simpsons.app.dto.CitySmallDTO;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,14 +12,11 @@ import java.util.List;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:5173")
+@RequiredArgsConstructor
 @RequestMapping("api/cities")
 public class CityController {
 
     private final CityService cityService;
-
-    public CityController(CityService cityService) {
-        this.cityService = cityService;
-    }
 
     @GetMapping("/{id}")
     public ResponseEntity<CityDTO> getById(@PathVariable Long id){

@@ -3,6 +3,7 @@ package com.simpsons.app.controller;
 import com.simpsons.app.dto.EpisodeDTO;
 import com.simpsons.app.dto.EpisodeSmallDTO;
 import com.simpsons.app.service.EpisodeService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,14 +12,11 @@ import java.util.List;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:5173")
+@RequiredArgsConstructor
 @RequestMapping("api/episodes")
 public class EpisodeController {
 
     private final EpisodeService episodeService;
-
-    public EpisodeController(EpisodeService episodeService) {
-        this.episodeService = episodeService;
-    }
 
     @GetMapping("/{id}")
     public ResponseEntity<EpisodeDTO> getById(@PathVariable Long id){

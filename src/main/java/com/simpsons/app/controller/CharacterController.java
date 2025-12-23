@@ -2,7 +2,7 @@ package com.simpsons.app.controller;
 
 import com.simpsons.app.dto.CharacterDTO;
 import com.simpsons.app.dto.CharacterSmallDTO;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,14 +13,11 @@ import java.util.List;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:5173")
+@RequiredArgsConstructor
 @RequestMapping("/api/characters")
 public class CharacterController {
 
     private final CharacterService characterService;
-
-    public CharacterController(CharacterService characterService) {
-        this.characterService = characterService;
-    }
 
     @GetMapping("/{id}")
     public ResponseEntity<CharacterDTO> getById(@PathVariable Long id){

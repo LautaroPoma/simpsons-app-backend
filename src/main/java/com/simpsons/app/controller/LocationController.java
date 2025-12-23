@@ -1,9 +1,9 @@
 package com.simpsons.app.controller;
 
-import com.simpsons.app.dto.CharacterSmallDTO;
 import com.simpsons.app.dto.LocationDTO;
 import com.simpsons.app.dto.LocationSmallDTO;
 import com.simpsons.app.service.LocationService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,13 +12,11 @@ import java.util.List;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:5173")
+@RequiredArgsConstructor
 @RequestMapping("api/locations")
 public class LocationController {
-    private final LocationService locationService;
 
-    public LocationController(LocationService locationService) {
-        this.locationService = locationService;
-    }
+    private final LocationService locationService;
 
     @GetMapping("/{id}")
     public ResponseEntity<LocationDTO> getById(@PathVariable Long id){
