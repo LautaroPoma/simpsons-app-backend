@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 public class CityMapper {
 
     private final CharacterMapper characterMapper;
+    private final LocationMapper locationMapper;
 
     public CityDTO toDto(City entity) {
 
@@ -28,6 +29,13 @@ public class CityMapper {
                     entity.getCitizens()
                             .stream()
                             .map(characterMapper::toSmallDto)
+                            .toList()
+            );
+        }
+        if (entity.getLocations() != null) {
+            dto.setLocations(
+                    entity.getLocations().stream()
+                            .map(locationMapper::toSmallDto)
                             .toList()
             );
         }

@@ -17,7 +17,8 @@ public class Location {
     private String description;
     private String imageUrl;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "city_id", nullable = false)
     private City city;
-
+    ;
 }

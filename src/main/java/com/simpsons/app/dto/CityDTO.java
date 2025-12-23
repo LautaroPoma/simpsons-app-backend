@@ -14,4 +14,5 @@ public class CityDTO {
     private String imageUrl;
     private String description;
     private List<CharacterSmallDTO> citizens;
+    private List<LocationSmallDTO> locations;
 }
