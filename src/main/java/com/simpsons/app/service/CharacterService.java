@@ -46,11 +46,10 @@ public class CharacterService {
             throw new RuntimeException("El personaje debe tener una ciudad");
         }
 
-        Character entity = characterMapper.toEntity(dto);
-
         City city = cityRepository.findById(dto.getCityId())
                 .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
 
+        Character entity = characterMapper.toEntity(dto);
         entity.setCity(city);
 
         return characterMapper.toDto(characterRepository.save(entity));
@@ -117,6 +116,9 @@ public class CharacterService {
             throw new RuntimeException("El personaje debe tener una ciudad");
         }
 
+        City city = cityRepository.findById(dto.getCityId())
+                .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
+
         existing.setName(dto.getName());
         existing.setOccupation(dto.getOccupation());
         existing.setGender(dto.getGender());
@@ -124,12 +126,7 @@ public class CharacterService {
         existing.setStatus(dto.getStatus());
         existing.setImgUrl(dto.getImgUrl());
         existing.setPhrase(dto.getPhrase());
-
-        if (dto.getCityId() != null) {
-            City city = cityRepository.findById(dto.getCityId())
-                    .orElseThrow(() -> new RuntimeException("Ciudad no encontrada"));
-            existing.setCity(city);
-        }
+        existing.setCity(city);
 
         return characterMapper.toDto(characterRepository.save(existing));
     }

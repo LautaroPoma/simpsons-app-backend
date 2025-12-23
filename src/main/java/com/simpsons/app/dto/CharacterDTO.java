@@ -21,4 +21,5 @@ public class CharacterDTO {
     private String phrase;
     private CharacterStatus status;
     private Long cityId;
+    private String cityName;
 }
