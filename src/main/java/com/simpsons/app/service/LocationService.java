@@ -22,13 +22,6 @@ public class LocationService {
     private final CityRepository cityRepository;
 
     public LocationDTO create(LocationDTO dto) {
-        if (dto.getCityId() == null) {
-            throw new IllegalArgumentException("La location debe tener una ciudad");
-        }
-
-        if (dto.getName() == null || dto.getName().isBlank()) {
-            throw new IllegalArgumentException("El nombre de la location es obligatorio");
-        }
 
         City city = cityRepository.findById(dto.getCityId())
                 .orElseThrow(() -> new EntityNotFoundException("Ciudad no encontrada"));
@@ -69,14 +62,6 @@ public class LocationService {
     public LocationDTO update(Long id, LocationDTO dto) {
         Location existing = locationRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Location no encontrada"));
-
-        if (dto.getCityId() == null) {
-            throw new IllegalArgumentException("La location debe tener una ciudad");
-        }
-
-        if (dto.getName() == null || dto.getName().isBlank()) {
-            throw new IllegalArgumentException("El nombre de la location es obligatorio");
-        }
 
         City city = cityRepository.findById(dto.getCityId())
                 .orElseThrow(() -> new EntityNotFoundException("Ciudad no encontrada"));

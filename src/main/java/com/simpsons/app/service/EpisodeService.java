@@ -20,14 +20,6 @@ public class EpisodeService {
 
     public EpisodeDTO create(EpisodeDTO dto) {
 
-        if (dto.getTitle() == null || dto.getTitle().isBlank()) {
-            throw new IllegalArgumentException("El título del episodio es obligatorio");
-        }
-
-        if (dto.getEpisodeNumber() == null || dto.getEpisodeNumber() <= 0) {
-            throw new IllegalArgumentException("El número de episodio es inválido");
-        }
-
         Episode entity = episodeMapper.toEntity(dto);
 
         return episodeMapper.toDto(episodeRepository.save(entity));
@@ -52,15 +44,7 @@ public class EpisodeService {
 
         Episode existing = episodeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Episodio no encontrado"));
-
-        if (dto.getTitle() == null || dto.getTitle().isBlank()) {
-            throw new IllegalArgumentException("El título del episodio es obligatorio");
-        }
-
-        if (dto.getEpisodeNumber() == null || dto.getEpisodeNumber() <= 0) {
-            throw new IllegalArgumentException("El número de episodio es inválido");
-        }
-
+        
         existing.setTitle(dto.getTitle());
         existing.setDescription(dto.getDescription());
         existing.setImageUrl(dto.getImageUrl());

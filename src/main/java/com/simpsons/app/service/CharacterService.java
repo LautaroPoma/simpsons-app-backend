@@ -23,30 +23,6 @@ public class CharacterService {
 
     public CharacterDTO create(CharacterDTO dto) {
 
-        if (dto.getName() == null || dto.getName().isBlank()) {
-            throw new IllegalArgumentException("El nombre es obligatorio");
-        }
-
-        if (dto.getOccupation() == null || dto.getOccupation().isBlank()) {
-            throw new IllegalArgumentException("La ocupación es obligatoria");
-        }
-
-        if (dto.getAge() == null) {
-            throw new IllegalArgumentException("La Edad es obligatoria");
-        }
-
-        if (dto.getGender() == null) {
-            throw new IllegalArgumentException("El género es obligatorio");
-        }
-
-        if (dto.getStatus() == null) {
-            throw new IllegalArgumentException("El estado es obligatorio");
-        }
-
-        if (dto.getCityId() == null) {
-            throw new IllegalArgumentException("El personaje debe tener una ciudad");
-        }
-
         City city = cityRepository.findById(dto.getCityId())
                 .orElseThrow(() -> new EntityNotFoundException("Ciudad no encontrada"));
 
@@ -55,7 +31,6 @@ public class CharacterService {
 
         return characterMapper.toDto(characterRepository.save(entity));
     }
-
 
     public List<CharacterSmallDTO> findAllSmall() {
         return characterRepository.findAll()
@@ -89,30 +64,6 @@ public class CharacterService {
         Character existing = characterRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Personaje no encontrado"));
 
-        if (dto.getName() == null || dto.getName().isBlank()) {
-            throw new IllegalArgumentException("El nombre es obligatorio");
-        }
-
-        if (dto.getOccupation() == null || dto.getOccupation().isBlank()) {
-            throw new IllegalArgumentException("La ocupación es obligatoria");
-        }
-
-        if (dto.getAge() == null) {
-            throw new IllegalArgumentException("La Edad es obligatoria");
-        }
-
-        if (dto.getGender() == null) {
-            throw new IllegalArgumentException("El género es obligatorio");
-        }
-
-        if (dto.getStatus() == null) {
-            throw new IllegalArgumentException("El estado es obligatorio");
-        }
-
-        if (dto.getCityId() == null) {
-            throw new IllegalArgumentException("El personaje debe tener una ciudad");
-        }
-
         City city = cityRepository.findById(dto.getCityId())
                 .orElseThrow(() -> new EntityNotFoundException("Ciudad no encontrada"));
 
@@ -127,7 +78,6 @@ public class CharacterService {
 
         return characterMapper.toDto(characterRepository.save(existing));
     }
-
 
     public void delete(Long id) {
 
