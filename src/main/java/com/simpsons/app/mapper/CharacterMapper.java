@@ -3,10 +3,14 @@ package com.simpsons.app.mapper;
 import com.simpsons.app.dto.CharacterDTO;
 import com.simpsons.app.dto.CharacterSmallDTO;
 import com.simpsons.app.entity.Character;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class CharacterMapper {
+
+    private final PhraseMapper phraseMapper;
 
     public CharacterDTO toDto(Character entity) {
 
@@ -26,6 +30,15 @@ public class CharacterMapper {
             dto.setCityId(entity.getCity().getId());
             dto.setCityName(entity.getCity().getName());
         }
+        if (entity.getPhrases() != null) {
+            dto.setPhrases(
+                    entity.getPhrases()
+                            .stream()
+                            .map(phraseMapper::toSmallDTO)
+                            .toList()
+            );
+        }
+
         return dto;
     }
 

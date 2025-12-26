@@ -11,6 +11,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Setter
 @Getter
 @NoArgsConstructor
@@ -43,4 +45,6 @@ public class CharacterDTO {
     private Long cityId;
 
     private String cityName;
+
+    private List<PhraseSmallDTO> phrases;
 }
